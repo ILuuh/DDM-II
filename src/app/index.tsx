@@ -1,98 +1,91 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import {
+  Alert,
+  Image,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Link, useRouter } from "expo-router";
+import { useState } from "react";
+import styles from "./login";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
+export default function Login() {
+  //const [variavel, setVariavel] = useState<tipagem>();
+
+  const [login, setLogin] = useState<String>();
+  const [password, setPassword] = useState<String>();
+  const router = useRouter();
+
+  function onClicAcessar(text: string) {
+    console.log(text, login, password);
+    if (login == "test" && password == "123") {
+      router.navigate("/(dash)/dashboard");
+    } else {
+      Alert.alert("Senha ou Usuário Inválidos!!!");
+    }
+    return;
   }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Image
+          style={styles.logo}
+          source={require("@/assets/images/favicon.png")}
+        ></Image>
+        <Text style={styles.title}>Login de acesso</Text>
+        <Text style={styles.subtitle}> Bem-vindo ao sistema</Text>
+      </View>
+
+      <View style={styles.main}>
+        <Text style={styles.inputText}> Login</Text>
+        <TextInput
+          style={styles.input}
+          onChangeText={(value) => {
+            setLogin(value);
+          }}
+          placeholder="Informe login de acesso..."
+          maxLength={100}
+          keyboardType="email-address"
+          secureTextEntry
+        />
+
+        <View>
+          <Text style={styles.inputText}> Senha</Text>
+
+          <TextInput
+            style={styles.input}
+            onChangeText={(value) => {
+              setPassword(value);
+            }}
+            placeholder="Informe a sua senha..."
+            maxLength={12}
+            secureTextEntry
+          />
+        </View>
+      </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.subtitle}>
+          Não tem cadastro?
+          <Link href={"/register"} style={styles.link}>
+            <Text> Registre-se aqui!</Text>
+          </Link>
+        </Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => {
+            onClicAcessar("botao da tela");
+          }}
+        >
+          <MaterialIcons name="check-circle" size={24} color="#fff" />
+          <Text style={styles.buttonText}>Acessar</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
