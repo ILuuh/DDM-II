@@ -23,7 +23,7 @@ export default function Register() {
   function onClicAcessar(text: string) {
     console.log(text, login, password);
     if (name !== "" && login !== "" && password !== "") {
-      router.navigate("/_sitemap");
+      router.navigate("/");
     } else {
       Alert.alert("Senha ou Usuário Inválidos!!!");
     }
@@ -51,7 +51,6 @@ export default function Register() {
           placeholder="Informe login de acesso..."
           maxLength={100}
           keyboardType="ascii-capable"
-          secureTextEntry
         />
 
         <Text style={styles.inputText}> Login</Text>
@@ -84,7 +83,7 @@ export default function Register() {
       <View style={styles.footer}>
         <Text style={styles.subtitle}>
           Já possui cadastro?
-          <Link href={"/"} style={styles.link}>
+          <Link href={"/(auth)/login"} style={styles.link}>
             <Text> Acesse aqui! </Text>
           </Link>
         </Text>

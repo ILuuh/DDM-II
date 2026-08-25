@@ -1,11 +1,11 @@
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Tabs } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
 
-export default function RootLayout() {
+export default function DashLayout() {
   return (
     <Tabs>
       <Tabs.Screen
-        name="dashboard"
+        name="index"
         options={{
           title: "Home",
           tabBarIcon: (color) => (

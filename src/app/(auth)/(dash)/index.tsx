@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-function Dashboard() {
+function Index() {
   return (
     <View>
       <Text>Dashboard</Text>
@@ -8,4 +8,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;
+export default Index;

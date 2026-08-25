@@ -10,7 +10,7 @@ import {
 
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
-import styles from "./login";
+import styles from "./logincss";
 
 export default function Login() {
   //const [variavel, setVariavel] = useState<tipagem>();
@@ -21,8 +21,8 @@ export default function Login() {
 
   function onClicAcessar(text: string) {
     console.log(text, login, password);
-    if (login == "test" && password == "123") {
-      router.navigate("/(dash)/dashboard");
+    if (login == "teste" && password == "123") {
+      router.navigate("/");
     } else {
       Alert.alert("Senha ou Usuário Inválidos!!!");
     }
