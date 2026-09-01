@@ -1,0 +1,31 @@
+import { Redirect, Stack } from "expo-router";
+import { useContext } from "react";
+import { AuthContext } from "../utils/authContext";
+
+export default function AuthLayout() {
+  const auth = useContext(AuthContext);
+
+  console.log(`authLayout ${auth.isLogeedIn}`);
+
+  if (!auth.isRead) {
+    return null;
+  }
+
+  if (!auth.isLogeedIn) {
+    return <Redirect href={"/login"} />;
+  }
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen
+        name="(dash)"
+        options={{
+          headerShown: false,
+        }}
+      />
+    </Stack>
+  );
+}
